@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS Solutions Architect – 500 MCQ Practice (CSE3016)</title>
+<style>
+  :root { --ink:#1b1d21; --muted:#5f6570; --line:#dcdfe4; --soft:#f4f5f7; --acc:#1f4e8c; --tint:#eef3fa;
+          --ok:#1d7a4f; --okbg:#e8f5ee; --bad:#b42318; --badbg:#fdeeed; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fafbfc; line-height:1.5; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:22px; }
+  header h1 { font-size: 20px; margin:0; }
+  header .sub { color:var(--muted); font-size:13px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; user-select:none; }
+  .chip.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .lbl { font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:4px 0 8px; }
+  button.primary { background:var(--acc); color:#fff; border:none; border-radius:8px; padding:11px 18px; font-size:15px; font-weight:600; cursor:pointer; }
+  button.primary:disabled { opacity:.45; cursor:not-allowed; }
+  button.ghost { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 16px; font-size:14px; cursor:pointer; color:var(--ink); }
+  .count { color:var(--muted); font-size:13px; margin-left:10px; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--muted); margin-bottom:10px; align-items:center; }
+  .tag { border:1px solid var(--line); border-radius:6px; padding:1px 8px; background:var(--soft); }
+  .tag.easy { color:#1d7a4f; } .tag.medium { color:#8a5a00; } .tag.hard { color:#b42318; }
+  .progress { height:4px; background:var(--soft); border-radius:4px; overflow:hidden; margin-bottom:16px; }
+  .progress div { height:100%; background:var(--acc); transition:width .2s; }
+  .q { font-size:16.5px; font-weight:600; margin:4px 0 14px; }
+  .hint { font-size:12.5px; color:var(--acc); font-weight:600; margin:-6px 0 12px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:8px; padding:11px 14px; margin-bottom:8px; cursor:pointer; background:#fff; font-size:15px; }
+  .opt .k { flex:none; width:24px; height:24px; border-radius:6px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .opt.sel { border-color:var(--acc); background:var(--tint); } .opt.sel .k { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .opt.correct { border-color:var(--ok); background:var(--okbg); } .opt.correct .k { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .opt.wrong { border-color:var(--bad); background:var(--badbg); } .opt.wrong .k { background:var(--bad); color:#fff; border-color:var(--bad); }
+  .locked .opt { cursor:default; }
+  .expl { border-left:3px solid var(--acc); background:var(--tint); padding:10px 14px; border-radius:0 8px 8px 0; margin-top:12px; font-size:14.5px; }
+  .expl b.ok { color:var(--ok); } .expl b.bad { color:var(--bad); }
+  .actions { display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px; }
+  .timer { font-variant-numeric: tabular-nums; font-size:13px; color:var(--muted); }
+  .big { font-size:40px; font-weight:750; margin:0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; border-bottom:1.5px solid var(--ink); padding:6px 4px; }
+  td { padding:7px 4px; border-bottom:1px solid var(--line); }
+  .rev { border-top:1px solid var(--line); padding:14px 0; }
+  .rev .rq { font-weight:600; margin-bottom:6px; }
+  .rev .ra { font-size:14px; } .rev .ra .ok { color:var(--ok); font-weight:600; } .rev .ra .bad { color:var(--bad); font-weight:600; }
+  .rev .re { font-size:14px; color:#33373d; margin-top:4px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .hidden { display:none; }
+  kbd { font-size:11px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:#fff; }
+  @media (max-width:560px){ .q{font-size:15.5px} .opt{font-size:14.5px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>AWS Solutions Architect · MCQ practice</h1><div class="sub">CSE3016 · 500 questions in SAA-C03 style</div></div>
+    <button class="ghost hidden" id="homeBtn">New quiz</button>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lbl">Chapters</div><div class="row" id="fChapters"></div>
+      <div class="lbl">Difficulty</div><div class="row" id="fDiff"></div>
+      <div class="lbl">Question type</div><div class="row" id="fType"></div>
+      <div class="lbl">Number of questions</div><div class="row" id="fCount"></div>
+      <div class="lbl">Mode</div><div class="row" id="fMode"></div>
+      <div class="lbl">Focus</div><div class="row" id="fFocus"></div>
+      <div style="display:flex;align-items:center;margin-top:6px">
+        <button class="primary" id="startBtn">Start</button><span class="count" id="matchCount"></span>
+      </div>
+    </div>
+    <div class="card muted" id="statsCard"></div>
+    <p class="muted">Shortcuts: <kbd>1</kbd>–<kbd>5</kbd> to pick an option, <kbd>Enter</kbd> to check or go to the next question.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="card" id="qcard">
+      <div class="meta" id="qmeta"></div>
+      <div class="q" id="qtext"></div>
+      <div class="hint hidden" id="qhint"></div>
+      <div id="opts"></div>
+      <div id="feedback"></div>
+      <div class="actions">
+        <span class="timer" id="timer"></span>
+        <div style="display:flex;gap:8px">
+          <button class="ghost" id="prevBtn">Back</button>
+          <button class="primary" id="actBtn">Check</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <p class="big" id="scorePct"></p>
+      <p class="muted" id="scoreLine"></p>
+      <table id="breakdown"></table>
+      <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+        <button class="primary" id="retryWrongBtn">Retry the ones I got wrong</button>
+        <button class="ghost" id="newBtn">New quiz</button>
+      </div>
+    </div>
+    <div class="card"><h2>Review</h2><div id="review"></div></div>
+  </section>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(() => {
+  const BANK = window.QBANK.questions, META = window.QBANK.meta;
+  const L = "ABCDE";
+  const $ = id => document.getElementById(id);
+
+  // ---------- light persistence (per browser, optional) ----------
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem("awsmcq") || "{}"); } catch (e) { return {}; } },
+    set(v) { try { localStorage.setItem("awsmcq", JSON.stringify(v)); } catch (e) {} }
+  };
+  let history = store.get(); // id -> {seen, wrong(bool last attempt), correct}
+
+  // ---------- filters ----------
+  const state = {
+    chapters: new Set(Object.keys(META.chapters).map(Number)),
+    diff: new Set(["easy", "medium", "hard"]),
+    types: new Set(["scenario", "direct", "calculation", "tricky"]),
+    count: 20, mode: "practice", focus: "all"
+  };
+  function chip(container, label, on, onClick) {
+    const el = document.createElement("span");
+    el.className = "chip" + (on ? " on" : ""); el.textContent = label;
+    el.onclick = () => { onClick(); renderSetup(); };
+    container.appendChild(el);
+  }
+  function toggle(set, v) { if (set.has(v)) { if (set.size > 1) set.delete(v); } else set.add(v); }
+  function pool() {
+    return BANK.filter(q => state.chapters.has(q.chapter) && state.diff.has(q.difficulty) && state.types.has(q.type)
+      && (state.focus === "all" || (state.focus === "wrong" && history[q.id] && history[q.id].wrong)
+          || (state.focus === "unseen" && !history[q.id])));
+  }
+  function renderSetup() {
+    const c = $("fChapters"); c.innerHTML = "";
+    for (const [n, t] of Object.entries(META.chapters)) chip(c, `${n} · ${t}`, state.chapters.has(+n), () => toggle(state.chapters, +n));
+    const d = $("fDiff"); d.innerHTML = "";
+    for (const v of ["easy", "medium", "hard"]) chip(d, v[0].toUpperCase() + v.slice(1), state.diff.has(v), () => toggle(state.diff, v));
+    const t = $("fType"); t.innerHTML = "";
+    for (const v of ["scenario", "direct", "calculation", "tricky"]) chip(t, v[0].toUpperCase() + v.slice(1), state.types.has(v), () => toggle(state.types, v));
+    const n = $("fCount"); n.innerHTML = "";
+    for (const v of [10, 20, 30, 65, 0]) chip(n, v === 0 ? "All matching" : v === 65 ? "65 (exam length)" : String(v), state.count === v, () => state.count = v);
+    const m = $("fMode"); m.innerHTML = "";
+    chip(m, "Practice · see the answer after each question", state.mode === "practice", () => state.mode = "practice");
+    chip(m, "Exam · timed, answers at the end", state.mode === "exam", () => state.mode = "exam");
+    const f = $("fFocus"); f.innerHTML = "";
+    chip(f, "All questions", state.focus === "all", () => state.focus = "all");
+    chip(f, "Ones I got wrong last time", state.focus === "wrong", () => state.focus = "wrong");
+    chip(f, "Ones I haven't seen", state.focus === "unseen", () => state.focus = "unseen");
+    const p = pool().length;
+    $("matchCount").textContent = `${p} matching question${p === 1 ? "" : "s"}`;
+    $("startBtn").disabled = p === 0;
+    const seen = Object.keys(history).length, wrong = Object.values(history).filter(h => h.wrong).length;
+    $("statsCard").textContent = seen ? `Your progress on this device: ${seen} of ${BANK.length} questions attempted · ${wrong} to revisit.` : "Your progress is saved on this device as you practise.";
+  }
+
+  // ---------- quiz ----------
+  let quiz = [], pos = 0, answers = [], checked = [], timerId = null, endsAt = 0;
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function start(list) {
+    quiz = list; pos = 0;
+    answers = quiz.map(() => []); checked = quiz.map(() => false);
+    show("quiz");
+    clearInterval(timerId); $("timer").textContent = "";
+    if (state.mode === "exam") {
+      endsAt = Date.now() + quiz.length * 2 * 60 * 1000; // 2 minutes per question, like 130 min / 65 Q
+      timerId = setInterval(tick, 1000); tick();
+    }
+    renderQ();
+  }
+  function tick() {
+    const s = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+    $("timer").textContent = `Time left ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s === 0) finish();
+  }
+  function renderQ() {
+    const q = quiz[pos];
+    $("bar").style.width = `${(pos / quiz.length) * 100}%`;
+    $("qmeta").innerHTML = `<span>Question ${pos + 1} of ${quiz.length}</span><span class="tag ${q.difficulty}">${q.difficulty}</span><span class="tag">${q.type}</span><span class="tag">Ch ${q.chapter} · ${META.sessions[q.session]}</span>`;
+    $("qtext").textContent = q.question;
+    $("qhint").classList.toggle("hidden", q.answer.length < 2);
+    $("qhint").textContent = q.answer.length > 1 ? `Select ${q.answer.length} answers.` : "";
+    const box = $("opts"); box.innerHTML = "";
+    q.options.forEach((o, i) => {
+      const el = document.createElement("div"); el.className = "opt";
+      el.innerHTML = `<span class="k">${L[i]}</span><span></span>`; el.lastChild.textContent = o;
+      el.onclick = () => pick(i); box.appendChild(el);
+    });
+    $("prevBtn").style.visibility = pos > 0 ? "visible" : "hidden";
+    paint();
+  }
+  function pick(i) {
+    if (checked[pos]) return;
+    const q = quiz[pos], a = answers[pos];
+    if (q.answer.length === 1) answers[pos] = [i];
+    else if (a.includes(i)) answers[pos] = a.filter(x => x !== i);
+    else if (a.length < q.answer.length) answers[pos] = [...a, i];
+    paint();
+  }
+  const isRight = (q, a) => a.length === q.answer.length && q.answer.every(x => a.includes(x));
+  function paint() {
+    const q = quiz[pos], a = answers[pos], done = checked[pos];
+    $("qcard").classList.toggle("locked", done);
+    [...$("opts").children].forEach((el, i) => {
+      el.className = "opt";
+      if (done && state.mode === "practice") {
+        if (q.answer.includes(i)) el.classList.add("correct");
+        else if (a.includes(i)) el.classList.add("wrong");
+      } else if (a.includes(i)) el.classList.add("sel");
+    });
+    const fb = $("feedback"); fb.innerHTML = "";
+    if (done && state.mode === "practice") {
+      const ok = isRight(q, a);
+      fb.innerHTML = `<div class="expl"><b class="${ok ? "ok" : "bad"}">${ok ? "Correct." : "Not quite. Answer: " + q.answer.map(x => L[x]).join(", ") + "."}</b> <span></span></div>`;
+      fb.querySelector("span").textContent = q.explanation;
+    }
+    const last = pos === quiz.length - 1;
+    const btn = $("actBtn");
+    if (state.mode === "practice") {
+      btn.textContent = done ? (last ? "See results" : "Next") : "Check";
+      btn.disabled = !done && a.length !== q.answer.length;
+    } else {
+      btn.textContent = last ? "Finish exam" : "Next";
+      btn.disabled = false;
+    }
+  }
+  function act() {
+    const q = quiz[pos];
+    if (state.mode === "practice" && !checked[pos]) {
+      if (answers[pos].length !== q.answer.length) return;
+      checked[pos] = true; record(q, answers[pos]); paint(); return;
+    }
+    if (pos === quiz.length - 1) { finish(); return; }
+    pos++; renderQ();
+  }
+  function record(q, a) {
+    const h = history[q.id] || { seen: 0 };
+    h.seen++; h.wrong = !isRight(q, a); history[q.id] = h; store.set(history);
+  }
+  function finish() {
+    clearInterval(timerId);
+    if (state.mode === "exam") quiz.forEach((q, i) => { if (!checked[i]) { checked[i] = true; record(q, answers[i]); } });
+    const right = quiz.filter((q, i) => isRight(q, answers[i])).length;
+    const pct = Math.round((right / quiz.length) * 100);
+    $("scorePct").textContent = `${pct}%`;
+    $("scoreLine").textContent = `${right} of ${quiz.length} correct. ${pct >= 72 ? "Above the ~72% the real exam needs." : "The real exam needs about 72%. Review the explanations below."}`;
+    const rows = [];
+    for (const d of ["easy", "medium", "hard"]) {
+      const s = quiz.map((q, i) => [q, i]).filter(([q]) => q.difficulty === d);
+      if (s.length) rows.push([d[0].toUpperCase() + d.slice(1), s.filter(([q, i]) => isRight(q, answers[i])).length, s.length]);
+    }
+    for (const c of Object.keys(META.chapters)) {
+      const s = quiz.map((q, i) => [q, i]).filter(([q]) => q.chapter === +c);
+      if (s.length) rows.push([`Chapter ${c}`, s.filter(([q, i]) => isRight(q, answers[i])).length, s.length]);
+    }
+    $("breakdown").innerHTML = `<tr><th>Group</th><th>Correct</th><th>Score</th></tr>` +
+      rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]} / ${r[2]}</td><td>${Math.round(r[1] / r[2] * 100)}%</td></tr>`).join("");
+    const rev = $("review"); rev.innerHTML = "";
+    const wrong = quiz.map((q, i) => [q, i]).filter(([q, i]) => !isRight(q, answers[i]));
+    if (!wrong.length) rev.innerHTML = `<p class="muted">Nothing to review. Every answer was right.</p>`;
+    for (const [q, i] of wrong) {
+      const d = document.createElement("div"); d.className = "rev";
+      const yours = answers[i].length ? answers[i].map(x => `${L[x]}. ${q.options[x]}`).join(" · ") : "No answer";
+      const corr = q.answer.map(x => `${L[x]}. ${q.options[x]}`).join(" · ");
+      d.innerHTML = `<div class="rq"></div><div class="ra"><span class="bad">Yours:</span> <span class="y"></span></div><div class="ra"><span class="ok">Correct:</span> <span class="c"></span></div><div class="re"></div>`;
+      d.querySelector(".rq").textContent = q.question;
+      d.querySelector(".y").textContent = yours; d.querySelector(".c").textContent = corr;
+      d.querySelector(".re").textContent = q.explanation;
+      rev.appendChild(d);
+    }
+    $("retryWrongBtn").classList.toggle("hidden", !wrong.length);
+    $("retryWrongBtn").onclick = () => start(shuffle(wrong.map(([q]) => q)));
+    show("results");
+  }
+  function show(id) {
+    for (const s of ["setup", "quiz", "results"]) $(s).classList.toggle("hidden", s !== id);
+    $("homeBtn").classList.toggle("hidden", id === "setup");
+    if (id === "setup") renderSetup();
+    window.scrollTo(0, 0);
+  }
+
+  $("startBtn").onclick = () => {
+    const p = shuffle(pool());
+    start(state.count ? p.slice(0, state.count) : p);
+  };
+  $("actBtn").onclick = act;
+  $("prevBtn").onclick = () => { if (pos > 0) { pos--; renderQ(); } };
+  $("homeBtn").onclick = () => { clearInterval(timerId); show("setup"); };
+  $("newBtn").onclick = () => show("setup");
+  document.addEventListener("keydown", e => {
+    if ($("quiz").classList.contains("hidden")) return;
+    if (e.key >= "1" && e.key <= "5") { const i = +e.key - 1; if (i < quiz[pos].options.length) pick(i); }
+    else if (e.key === "Enter") { if (!$("actBtn").disabled) act(); }
+  });
+  renderSetup();
+})();
+</script>
+</body>
+</html>
