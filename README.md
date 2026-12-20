@@ -6,7 +6,8 @@
 
 - **Quick quiz in the browser:** open [`index.html`](index.html), either after downloading the repo or through GitHub Pages (Settings → Pages → deploy from `main`). It works offline too.
   - Filter by chapter, difficulty and question type.
-  - **Practice mode** shows the answer and explanation after each question.
+  - **Practice mode:** tap an option and it's checked instantly, turning green or red with the explanation. For "Choose TWO" questions, the check happens after your second pick.
+  - Works on phone and desktop, with a dark theme that follows your device setting (toggle with the moon button).
   - **Exam mode** gives 2 minutes per question, like 65 questions in 130 minutes, and shows results at the end.
   - Retry the ones you got wrong. Your progress is saved in your browser.
 - **Read on GitHub:** each chapter file below lists its questions with the answer hidden under **Show answer**.
