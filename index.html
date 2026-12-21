@@ -92,6 +92,18 @@
   .opt.pop { animation: pop .18s ease-out; }
   @keyframes pop { 0%{transform:scale(.985)} 100%{transform:scale(1)} }
 
+  /* swipe card */
+  #quiz { overflow-x: clip; }
+  #qcard { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; }
+  #qcard .stamp { position:absolute; top:14px; padding:4px 12px; border-radius:8px; border:2px solid currentColor; font-weight:800;
+                  font-size:14px; letter-spacing:.06em; text-transform:uppercase; opacity:0; pointer-events:none; background:var(--card); }
+  #qcard .stamp.next { right:14px; color:var(--acc); transform:rotate(8deg); }
+  #qcard .stamp.back { left:14px; color:var(--muted); transform:rotate(-8deg); }
+  #qcard .stamp.wait { right:14px; color:var(--bad); transform:rotate(8deg); }
+  .swipehint { text-align:center; font-size:12.5px; color:var(--muted); margin:2px 0 0; }
+  @keyframes nudge { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(6px)} }
+  #qcard.nudge { animation: nudge .28s ease; }
+
   /* bottom action bar */
   .bar { position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--bg); border-top:1px solid var(--line);
          padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
@@ -151,7 +163,7 @@
       <div class="lbl">Focus</div><div class="row" id="fFocus" style="margin-bottom:6px"></div>
     </div>
     <p class="muted" id="statsLine"></p>
-    <p class="muted">On a keyboard: press <kbd>1</kbd>–<kbd>5</kbd> to answer and <kbd>Enter</kbd> for the next question.</p>
+    <p class="muted">On a phone: tap to answer, swipe left for the next question and right to go back. On a keyboard: <kbd>1</kbd>–<kbd>5</kbd> to answer, <kbd>→</kbd> or <kbd>Enter</kbd> for next, <kbd>←</kbd> for back.</p>
   </section>
 
   <!-- QUIZ -->
@@ -164,7 +176,11 @@
       <div class="hint hidden" id="qhint"></div>
       <div id="opts"></div>
       <div id="feedback"></div>
+      <span class="stamp next" id="stampNext">Next</span>
+      <span class="stamp back" id="stampBack">Back</span>
+      <span class="stamp wait" id="stampWait">Answer first</span>
     </div>
+    <p class="swipehint" id="swipeHint"></p>
   </section>
 
   <!-- RESULTS -->
@@ -260,7 +276,7 @@
     show("quiz");
     clearInterval(timerId); $("timer").textContent = "";
     if (!practice()) { endsAt = Date.now() + quiz.length * 120000; timerId = setInterval(tick, 1000); tick(); }
-    renderQ();
+    resetCard(false); renderQ();
   }
   function tick() {
     const s = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
@@ -327,14 +343,87 @@
     if (practice()) { nextLabel = last ? "See results" : "Next →"; nextOn = done; }
     else { nextLabel = last ? "Finish exam" : "Next →"; nextOn = true; }
     setBar(`${back}${left}<button class="primary" id="nextBtn" ${nextOn ? "" : "disabled"}>${nextLabel}</button>`);
-    if ($("prevBtn")) $("prevBtn").onclick = () => { pos--; renderQ(); };
-    $("nextBtn").onclick = next;
+    if ($("prevBtn")) $("prevBtn").onclick = () => go(1);
+    $("nextBtn").onclick = () => go(-1);
   }
   function next() {
     if (practice() && !checked[pos]) return;
     if (pos === quiz.length - 1) { finish(); return; }
     pos++; renderQ();
   }
+  const canNext = () => !practice() || checked[pos];
+
+  // ---------- swipe (left = next, right = back) ----------
+  const card = $("qcard");
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  $("swipeHint").textContent = touch ? "Swipe left for the next question · swipe right to go back"
+                                     : "Drag the card, or use the ← → keys";
+  let drag = null, swallowClick = false, busy = false;
+  function stamps(dx) {
+    const o = Math.min(1, Math.abs(dx) / 90);
+    $("stampNext").style.opacity = dx < 0 && canNext() ? o : 0;
+    $("stampWait").style.opacity = dx < 0 && !canNext() ? o : 0;
+    $("stampBack").style.opacity = dx > 0 && pos > 0 ? o : 0;
+  }
+  function resetCard(animate) {
+    card.style.transition = animate && !reduce ? "transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s" : "none";
+    card.style.transform = ""; card.style.opacity = ""; stamps(0);
+  }
+  function nudge() { card.classList.remove("nudge"); void card.offsetWidth; card.classList.add("nudge"); }
+  // dir = -1 → next (card leaves to the left); dir = 1 → back (card leaves to the right)
+  function go(dir) {
+    if (busy) return;
+    if (dir < 0 && !canNext()) { resetCard(true); nudge(); return; }
+    if (dir > 0 && pos === 0) { resetCard(true); return; }
+    const after = () => { if (dir < 0) next(); else { pos--; renderQ(); } };
+    if (reduce) { resetCard(false); after(); return; }
+    busy = true;
+    card.style.transition = "transform .22s ease-in, opacity .22s ease-in";
+    card.style.transform = `translateX(${dir * 115}vw) rotate(${dir * 8}deg)`;
+    card.style.opacity = "0";
+    setTimeout(() => {
+      after();
+      card.style.transition = "none";
+      card.style.transform = `translateX(${-dir * 48}px)`; card.style.opacity = "0"; stamps(0);
+      void card.offsetWidth;
+      card.style.transition = "transform .24s cubic-bezier(.2,.8,.2,1), opacity .2s";
+      card.style.transform = ""; card.style.opacity = "";
+      busy = false;
+    }, 220);
+  }
+  card.addEventListener("pointerdown", e => {
+    if (busy || (e.pointerType === "mouse" && e.button !== 0)) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), dx: 0, on: false };
+  });
+  card.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        drag.on = true; card.style.transition = "none";
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      } else if (Math.abs(dy) > 12) { drag = null; }
+      return;
+    }
+    // resist when there is nowhere to go
+    const blocked = (dx < 0 && !canNext()) || (dx > 0 && pos === 0);
+    drag.dx = blocked ? dx * 0.35 : dx;
+    card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 45}deg)`;
+    stamps(dx);
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    swallowClick = true; setTimeout(() => { swallowClick = false; }, 60);
+    const raw = e.clientX - d.x, speed = Math.abs(raw) / Math.max(1, performance.now() - d.t);
+    const passed = Math.abs(raw) > Math.min(140, window.innerWidth * 0.25) || (Math.abs(raw) > 45 && speed > 0.55);
+    if (passed) go(raw < 0 ? -1 : 1); else resetCard(true);
+  }
+  card.addEventListener("pointerup", endDrag);
+  card.addEventListener("pointercancel", endDrag);
+  card.addEventListener("click", e => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); swallowClick = false; } }, true);
   function record(q, a) {
     const h = history[q.id] || { seen: 0 };
     h.seen++; h.wrong = !isRight(q, a); history[q.id] = h; ls.set("awsmcq", history);
@@ -377,8 +466,9 @@
     if (e.target.closest && e.target.closest("button") && e.key === "Enter") e.preventDefault();
     const inQuiz = !$("quiz").classList.contains("hidden");
     if (inQuiz && e.key >= "1" && e.key <= "5") { const i = +e.key - 1; if (i < quiz[pos].options.length) pick(i); }
-    else if (e.key === "Enter") { const b = $("nextBtn") || $("startBtn") || $("retryBtn"); if (b && !b.disabled) b.click(); }
-    else if (inQuiz && e.key === "ArrowLeft" && $("prevBtn")) $("prevBtn").click();
+    else if (inQuiz && (e.key === "Enter" || e.key === "ArrowRight")) { e.preventDefault(); go(-1); }
+    else if (inQuiz && e.key === "ArrowLeft") { e.preventDefault(); go(1); }
+    else if (e.key === "Enter") { const b = $("startBtn") || $("retryBtn"); if (b && !b.disabled) b.click(); }
   });
   renderSetup();
 })();
