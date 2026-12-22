@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<title>AWS Cloud Practitioner – 200 MCQ Practice (CSE3015)</title>
+<script>
+  // apply saved theme before paint to avoid a flash
+  (function () { try { var t = localStorage.getItem("awsmcq-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+</script>
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1b1d21; --muted:#626873; --line:#dfe2e7; --soft:#f1f3f6;
+    --acc:#1f4e8c; --acc-ink:#ffffff; --tint:#eaf1fb;
+    --ok:#17794a; --okbg:#e6f5ec; --bad:#b42318; --badbg:#fdecea;
+    --easy:#17794a; --med:#9a6200; --mh:#c2410c; --hard:#b42318;
+    --shadow:0 1px 2px rgba(16,24,40,.04);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0f1216; --card:#171b21; --ink:#e7e9ed; --muted:#9aa1ac; --line:#2a3039; --soft:#1e232a;
+      --acc:#6ea8ff; --acc-ink:#0b1220; --tint:#17263b;
+      --ok:#4cc38a; --okbg:#10291d; --bad:#ff7a6e; --badbg:#33161a;
+      --easy:#4cc38a; --med:#e7b450; --mh:#f59e5b; --hard:#ff7a6e; --shadow:none; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0f1216; --card:#171b21; --ink:#e7e9ed; --muted:#9aa1ac; --line:#2a3039; --soft:#1e232a;
+    --acc:#6ea8ff; --acc-ink:#0b1220; --tint:#17263b;
+    --ok:#4cc38a; --okbg:#10291d; --bad:#ff7a6e; --badbg:#33161a;
+    --easy:#4cc38a; --med:#e7b450; --mh:#f59e5b; --hard:#ff7a6e; --shadow:none; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color:var(--ink); background:var(--bg); line-height:1.5; font-size:16px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px calc(110px + env(safe-area-inset-bottom)); }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin: -20px 0 12px;
+           display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .brand h1 { font-size: 18px; margin:0; letter-spacing:-.01em; }
+  .brand .sub { color:var(--muted); font-size:12.5px; }
+  .hbtns { display:flex; gap:8px; }
+  .iconbtn { width:40px; height:40px; border-radius:10px; border:1px solid var(--line); background:var(--card);
+             color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:17px; }
+  .textbtn { height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--card);
+             color:var(--ink); font-size:14px; font-weight:600; cursor:pointer; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:var(--shadow); }
+  .lbl { font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin:2px 0 8px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .chip { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 14px;
+          font-size:14px; cursor:pointer; user-select:none; min-height:38px; display:inline-flex; align-items:center; }
+  .chip.on { background:var(--acc); border-color:var(--acc); color:var(--acc-ink); font-weight:600; }
+  .startrow { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .primary { background:var(--acc); color:var(--acc-ink); border:none; border-radius:12px; padding:0 22px; height:48px;
+             font-size:16px; font-weight:700; cursor:pointer; }
+  .primary:disabled { opacity:.4; cursor:not-allowed; }
+  .ghost { background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:0 18px; height:48px;
+           font-size:15px; font-weight:600; cursor:pointer; }
+  .muted { color:var(--muted); font-size:13.5px; }
+
+  /* quiz */
+  .topline { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .progress { height:5px; background:var(--soft); border-radius:5px; overflow:hidden; margin-bottom:14px; }
+  .progress div { height:100%; background:var(--acc); transition:width .25s; }
+  .meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .tag { font-size:12px; border:1px solid var(--line); border-radius:7px; padding:2px 8px; background:var(--soft); color:var(--muted); }
+  .tag.easy { color:var(--easy); } .tag.medium { color:var(--med); } .tag.medium-hard { color:var(--mh); } .tag.hard { color:var(--hard); }
+  .q { font-size:17px; font-weight:600; margin:2px 0 14px; line-height:1.5; }
+  .hint { font-size:13px; color:var(--acc); font-weight:700; margin:-4px 0 12px; }
+  .opt { width:100%; text-align:left; display:flex; gap:12px; align-items:flex-start; border:1.5px solid var(--line); border-radius:12px;
+         padding:13px 14px; margin-bottom:10px; cursor:pointer; background:var(--card); color:var(--ink); font-size:15.5px; line-height:1.45;
+         font-family:inherit; transition: border-color .1s; }
+  #qcard:not(.locked) .opt:hover { border-color: var(--acc); }
+  .opt .k { flex:none; width:26px; height:26px; border-radius:8px; border:1.5px solid var(--line); display:flex; align-items:center;
+            justify-content:center; font-size:13px; font-weight:700; color:var(--muted); margin-top:-1px; }
+  .opt .mark { margin-left:auto; flex:none; font-weight:800; font-size:16px; }
+  .opt.sel { border-color:var(--acc); background:var(--tint); } .opt.sel .k { background:var(--acc); border-color:var(--acc); color:var(--acc-ink); }
+  .opt.correct { border-color:var(--ok); background:var(--okbg); } .opt.correct .k { background:var(--ok); border-color:var(--ok); color:var(--card); }
+  .opt.wrong { border-color:var(--bad); background:var(--badbg); } .opt.wrong .k { background:var(--bad); border-color:var(--bad); color:var(--card); }
+  .opt.correct .mark { color:var(--ok); } .opt.wrong .mark { color:var(--bad); }
+  .locked .opt { cursor:default; }
+  .locked .opt:not(.correct):not(.wrong) { opacity:.6; }
+  .expl { border-left:3px solid var(--acc); background:var(--tint); padding:12px 14px; border-radius:0 10px 10px 0; margin-top:6px; font-size:15px; }
+  .expl b.ok { color:var(--ok); } .expl b.bad { color:var(--bad); }
+  .opt.pop { animation: pop .18s ease-out; }
+  @keyframes pop { 0%{transform:scale(.985)} 100%{transform:scale(1)} }
+
+  /* swipe card */
+  #quiz { overflow-x: clip; }
+  #qcard { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; will-change: transform; }
+  #qcard .stamp { position:absolute; top:14px; padding:4px 12px; border-radius:8px; border:2px solid currentColor; font-weight:800;
+                  font-size:14px; letter-spacing:.06em; text-transform:uppercase; opacity:0; pointer-events:none; background:var(--card); }
+  #qcard .stamp.next { right:14px; color:var(--acc); transform:rotate(8deg); }
+  #qcard .stamp.back { left:14px; color:var(--muted); transform:rotate(-8deg); }
+  #qcard .stamp.wait { right:14px; color:var(--bad); transform:rotate(8deg); }
+  .swipehint { text-align:center; font-size:12.5px; color:var(--muted); margin:2px 0 0; }
+  @keyframes nudge { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(6px)} }
+  #qcard.nudge { animation: nudge .28s ease; }
+
+  /* bottom action bar */
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--bg); border-top:1px solid var(--line);
+         padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .bar .in { max-width:760px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  .bar .grow { flex:1; }
+  .bar .primary { flex:1; max-width:260px; margin-left:auto; }
+  .bar .ghost { flex:none; }
+  .score { font-size:13.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .score b { color:var(--ink); }
+
+  /* results */
+  .big { font-size:44px; font-weight:800; margin:0; letter-spacing:-.02em; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; margin-top:10px; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; border-bottom:1.5px solid var(--ink); padding:6px 4px; }
+  td { padding:8px 4px; border-bottom:1px solid var(--line); }
+  .rev { border-top:1px solid var(--line); padding:14px 0; }
+  .rev:first-child { border-top:none; padding-top:0; }
+  .rev .rq { font-weight:600; margin-bottom:6px; }
+  .rev .ra { font-size:14.5px; } .rev .ra .ok { color:var(--ok); font-weight:700; } .rev .ra .bad { color:var(--bad); font-weight:700; }
+  .rev .re { font-size:14.5px; color:var(--muted); margin-top:4px; }
+  .hidden { display:none !important; }
+  kbd { font-size:11px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:var(--card); }
+
+  @media (min-width: 720px) {
+    .wrap { padding-top: 28px; }
+    header { margin-top:-28px; padding-top:18px; }
+    .brand h1 { font-size: 20px; }
+    .card { padding: 22px 24px; }
+    .q { font-size: 18px; }
+  }
+  @media (max-width: 420px) {
+    .chip { font-size:13.5px; padding:7px 12px; }
+    .q { font-size:16px; }
+    .opt { font-size:15px; padding:12px; }
+    .brand .sub { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>CLF-C02 practice</h1><div class="sub">CSE3015 · 200 questions</div></div>
+    <div class="hbtns">
+      <button class="textbtn hidden" id="homeBtn">New quiz</button>
+      <button class="iconbtn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="card">
+      <div class="lbl">Chapters</div><div class="row" id="fChapters"></div>
+      <div class="lbl">Difficulty</div><div class="row" id="fDiff"></div>
+      <div class="lbl">Question type</div><div class="row" id="fType"></div>
+      <div class="lbl">How many</div><div class="row" id="fCount"></div>
+      <div class="lbl">Mode</div><div class="row" id="fMode"></div>
+      <div class="lbl">Focus</div><div class="row" id="fFocus" style="margin-bottom:6px"></div>
+    </div>
+    <p class="muted" id="statsLine"></p>
+    <p class="muted">Also practising for CSE3016? <a href="../" style="color:var(--acc)">Solutions Architect practice (500 questions) →</a></p>
+    <p class="muted">On a phone: tap to answer, swipe left for the next question and right to go back. On a keyboard: <kbd>1</kbd>–<kbd>5</kbd> to answer, <kbd>→</kbd> or <kbd>Enter</kbd> for next, <kbd>←</kbd> for back.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topline"><span id="qcount"></span><span id="timer"></span></div>
+    <div class="progress"><div id="progbar"></div></div>
+    <div class="card" id="qcard">
+      <div class="meta" id="qmeta"></div>
+      <div class="q" id="qtext"></div>
+      <div class="hint hidden" id="qhint"></div>
+      <div id="opts"></div>
+      <div id="feedback"></div>
+      <span class="stamp next" id="stampNext">Next</span>
+      <span class="stamp back" id="stampBack">Back</span>
+      <span class="stamp wait" id="stampWait">Answer first</span>
+    </div>
+    <p class="swipehint" id="swipeHint"></p>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="hidden">
+    <div class="card">
+      <p class="big" id="scorePct"></p>
+      <p class="muted" id="scoreLine"></p>
+      <table id="breakdown"></table>
+    </div>
+    <div class="card"><div class="lbl">Review your mistakes</div><div id="review"></div></div>
+  </section>
+</div>
+
+<!-- bottom action bar (changes per screen) -->
+<div class="bar"><div class="in" id="barIn"></div></div>
+
+<script src="questions.js"></script>
+<script>
+(() => {
+  const BANK = window.QBANK.questions, META = window.QBANK.meta;
+  const L = "ABCDE";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- storage (optional; never breaks the app) ----------
+  const ls = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let history = ls.get("clfmcq", {});
+
+  // ---------- theme ----------
+  $("themeBtn").onclick = () => {
+    const root = document.documentElement;
+    const sysDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+    const now = root.dataset.theme || (sysDark ? "dark" : "light");
+    const next = now === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("awsmcq-theme", next); } catch (e) {}
+  };
+
+  // ---------- setup ----------
+  const state = {
+    chapters: new Set(Object.keys(META.chapters)),
+    diff: new Set(META.difficulties),
+    types: new Set(["scenario", "direct", "calculation", "tricky"]),
+    count: 20, mode: "practice", focus: "all"
+  };
+  function chip(container, label, on, onClick) {
+    const el = document.createElement("button");
+    el.type = "button"; el.className = "chip" + (on ? " on" : ""); el.textContent = label;
+    el.onclick = () => { onClick(); renderSetup(); };
+    container.appendChild(el);
+  }
+  const toggle = (set, v) => { if (set.has(v)) { if (set.size > 1) set.delete(v); } else set.add(v); };
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  function pool() {
+    return BANK.filter(q => state.chapters.has(q.chapter) && state.diff.has(q.difficulty) && state.types.has(q.type) &&
+      (state.focus === "all" || (state.focus === "wrong" && history[q.id] && history[q.id].wrong) ||
+       (state.focus === "unseen" && !history[q.id])));
+  }
+  function renderSetup() {
+    const c = $("fChapters"); c.innerHTML = "";
+    for (const [n, t] of Object.entries(META.chapters)) chip(c, `${n === "A" ? "Appendix" : n} · ${t}`, state.chapters.has(n), () => toggle(state.chapters, n));
+    const d = $("fDiff"); d.innerHTML = "";
+    for (const v of META.difficulties) chip(d, cap(v.replace("-", "–")), state.diff.has(v), () => toggle(state.diff, v));
+    const t = $("fType"); t.innerHTML = "";
+    for (const v of ["scenario", "direct", "calculation", "tricky"]) chip(t, cap(v), state.types.has(v), () => toggle(state.types, v));
+    const n = $("fCount"); n.innerHTML = "";
+    for (const v of [10, 20, 30, 65, 0]) chip(n, v === 0 ? "All" : v === 65 ? "65 · exam" : String(v), state.count === v, () => state.count = v);
+    const m = $("fMode"); m.innerHTML = "";
+    chip(m, "Practice · instant feedback", state.mode === "practice", () => state.mode = "practice");
+    chip(m, "Exam · timed, results at end", state.mode === "exam", () => state.mode = "exam");
+    const f = $("fFocus"); f.innerHTML = "";
+    chip(f, "All", state.focus === "all", () => state.focus = "all");
+    chip(f, "Got wrong last time", state.focus === "wrong", () => state.focus = "wrong");
+    chip(f, "Not seen yet", state.focus === "unseen", () => state.focus = "unseen");
+    const p = pool().length;
+    const seen = Object.keys(history).length, wrong = Object.values(history).filter(h => h.wrong).length;
+    $("statsLine").textContent = seen ? `Progress on this device: ${seen} of ${BANK.length} attempted · ${wrong} to revisit.` : "Your progress is saved on this device as you practise.";
+    setBar(`<span class="score grow">${p} question${p === 1 ? "" : "s"} match</span><button class="primary" id="startBtn" ${p ? "" : "disabled"}>Start</button>`);
+    $("startBtn").onclick = () => { const all = shuffle(pool()); start(state.count ? all.slice(0, state.count) : all); };
+  }
+
+  // ---------- quiz ----------
+  let quiz = [], pos = 0, answers = [], checked = [], timerId = null, endsAt = 0;
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const isRight = (q, a) => a.length === q.answer.length && q.answer.every(x => a.includes(x));
+  const practice = () => state.mode === "practice";
+
+  function start(list) {
+    quiz = list; pos = 0; answers = quiz.map(() => []); checked = quiz.map(() => false);
+    show("quiz");
+    clearInterval(timerId); $("timer").textContent = "";
+    if (!practice()) { endsAt = Date.now() + quiz.length * 83000; timerId = setInterval(tick, 1000); tick(); }
+    resetCard(false); renderQ();
+  }
+  function tick() {
+    const s = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+    $("timer").textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s === 0) finish();
+  }
+  function renderQ() {
+    const q = quiz[pos];
+    $("qcount").textContent = `Question ${pos + 1} of ${quiz.length}`;
+    $("progbar").style.width = `${(pos / quiz.length) * 100}%`;
+    $("qmeta").innerHTML = `<span class="tag ${q.difficulty}">${q.difficulty}</span><span class="tag">${q.type}</span><span class="tag">Ch ${q.chapter} · ${esc(META.sessions[q.session])}</span>`;
+    $("qtext").textContent = q.question;
+    const multi = q.answer.length > 1;
+    $("qhint").classList.toggle("hidden", !multi);
+    $("qhint").textContent = multi ? `Select ${q.answer.length} answers` : "";
+    const box = $("opts"); box.innerHTML = "";
+    q.options.forEach((o, i) => {
+      const el = document.createElement("button");
+      el.type = "button"; el.className = "opt";
+      el.innerHTML = `<span class="k">${L[i]}</span><span class="t">${esc(o)}</span><span class="mark"></span>`;
+      el.onclick = () => pick(i);
+      box.appendChild(el);
+    });
+    paint();
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+  function pick(i) {
+    if (checked[pos]) return;
+    const q = quiz[pos], a = answers[pos];
+    if (q.answer.length === 1) answers[pos] = [i];
+    else if (a.includes(i)) answers[pos] = a.filter(x => x !== i);
+    else if (a.length < q.answer.length) answers[pos] = [...a, i];
+    // practice mode: auto-check once enough options are chosen
+    if (practice() && answers[pos].length === q.answer.length) {
+      checked[pos] = true; record(q, answers[pos]);
+      if (navigator.vibrate && !isRight(q, answers[pos])) { try { navigator.vibrate(30); } catch (e) {} }
+    }
+    paint(i);
+  }
+  function paint(popIdx) {
+    const q = quiz[pos], a = answers[pos], done = checked[pos] && practice();
+    $("qcard").classList.toggle("locked", done);
+    [...$("opts").children].forEach((el, i) => {
+      el.className = "opt"; el.querySelector(".mark").textContent = "";
+      if (done) {
+        if (q.answer.includes(i)) { el.classList.add("correct"); el.querySelector(".mark").textContent = "✓"; }
+        else if (a.includes(i)) { el.classList.add("wrong"); el.querySelector(".mark").textContent = "✕"; }
+      } else if (a.includes(i)) el.classList.add("sel");
+      if (i === popIdx) el.classList.add("pop");
+    });
+    const fb = $("feedback"); fb.innerHTML = "";
+    if (done) {
+      const ok = isRight(q, a);
+      fb.innerHTML = `<div class="expl"><b class="${ok ? "ok" : "bad"}">${ok ? "Correct." : "Not quite. Answer: " + q.answer.map(x => L[x]).join(", ") + "."}</b> ${esc(q.explanation)}</div>`;
+    }
+    // bottom bar
+    const last = pos === quiz.length - 1;
+    const right = quiz.filter((qq, i) => checked[i] && isRight(qq, answers[i])).length;
+    const answered = checked.filter(Boolean).length;
+    const left = practice() ? `<span class="score grow"><b>${right}</b> / ${answered} correct</span>`
+                            : `<span class="score grow">${answers.filter(x => x.length).length} answered</span>`;
+    const back = pos > 0 ? `<button class="ghost" id="prevBtn" aria-label="Previous question">←</button>` : "";
+    let nextLabel, nextOn;
+    if (practice()) { nextLabel = last ? "See results" : "Next →"; nextOn = done; }
+    else { nextLabel = last ? "Finish exam" : "Next →"; nextOn = true; }
+    setBar(`${back}${left}<button class="primary" id="nextBtn" ${nextOn ? "" : "disabled"}>${nextLabel}</button>`);
+    if ($("prevBtn")) $("prevBtn").onclick = () => go(1);
+    $("nextBtn").onclick = () => go(-1);
+  }
+  function next() {
+    if (practice() && !checked[pos]) return;
+    if (pos === quiz.length - 1) { finish(); return; }
+    pos++; renderQ();
+  }
+  const canNext = () => !practice() || checked[pos];
+
+  // ---------- swipe (left = next, right = back) ----------
+  const card = $("qcard");
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const touch = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+  $("swipeHint").textContent = touch ? "Swipe left for the next question · swipe right to go back"
+                                     : "Drag the card, or use the ← → keys";
+  let drag = null, swallowClick = false, busy = false;
+  function stamps(dx) {
+    const o = Math.min(1, Math.abs(dx) / 90);
+    $("stampNext").style.opacity = dx < 0 && canNext() ? o : 0;
+    $("stampWait").style.opacity = dx < 0 && !canNext() ? o : 0;
+    $("stampBack").style.opacity = dx > 0 && pos > 0 ? o : 0;
+  }
+  function resetCard(animate) {
+    card.style.transition = animate && !reduce ? "transform .25s cubic-bezier(.2,.8,.2,1), opacity .2s" : "none";
+    card.style.transform = ""; card.style.opacity = ""; stamps(0);
+  }
+  function nudge() { card.classList.remove("nudge"); void card.offsetWidth; card.classList.add("nudge"); }
+  // dir = -1 → next (card leaves to the left); dir = 1 → back (card leaves to the right)
+  function go(dir) {
+    if (busy) return;
+    if (dir < 0 && !canNext()) { resetCard(true); nudge(); return; }
+    if (dir > 0 && pos === 0) { resetCard(true); return; }
+    const after = () => { if (dir < 0) next(); else { pos--; renderQ(); } };
+    if (reduce) { resetCard(false); after(); return; }
+    busy = true;
+    card.style.transition = "transform .22s ease-in, opacity .22s ease-in";
+    card.style.transform = `translateX(${dir * 115}vw) rotate(${dir * 8}deg)`;
+    card.style.opacity = "0";
+    setTimeout(() => {
+      after();
+      card.style.transition = "none";
+      card.style.transform = `translateX(${-dir * 48}px)`; card.style.opacity = "0"; stamps(0);
+      void card.offsetWidth;
+      card.style.transition = "transform .24s cubic-bezier(.2,.8,.2,1), opacity .2s";
+      card.style.transform = ""; card.style.opacity = "";
+      busy = false;
+    }, 220);
+  }
+  card.addEventListener("pointerdown", e => {
+    if (busy || (e.pointerType === "mouse" && e.button !== 0)) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, t: performance.now(), dx: 0, on: false };
+  });
+  card.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.on) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        drag.on = true; card.style.transition = "none";
+        try { card.setPointerCapture(e.pointerId); } catch (err) {}
+      } else if (Math.abs(dy) > 12) { drag = null; }
+      return;
+    }
+    // resist when there is nowhere to go
+    const blocked = (dx < 0 && !canNext()) || (dx > 0 && pos === 0);
+    drag.dx = blocked ? dx * 0.35 : dx;
+    card.style.transform = `translateX(${drag.dx}px) rotate(${drag.dx / 45}deg)`;
+    stamps(dx);
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.on) return;
+    swallowClick = true; setTimeout(() => { swallowClick = false; }, 60);
+    const raw = e.clientX - d.x, speed = Math.abs(raw) / Math.max(1, performance.now() - d.t);
+    const passed = Math.abs(raw) > Math.min(140, window.innerWidth * 0.25) || (Math.abs(raw) > 45 && speed > 0.55);
+    if (passed) go(raw < 0 ? -1 : 1); else resetCard(true);
+  }
+  card.addEventListener("pointerup", endDrag);
+  card.addEventListener("pointercancel", endDrag);
+  card.addEventListener("click", e => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); swallowClick = false; } }, true);
+  function record(q, a) {
+    const h = history[q.id] || { seen: 0 };
+    h.seen++; h.wrong = !isRight(q, a); history[q.id] = h; ls.set("clfmcq", history);
+  }
+  function finish() {
+    clearInterval(timerId);
+    if (!practice()) quiz.forEach((q, i) => { if (!checked[i]) { checked[i] = true; record(q, answers[i]); } });
+    const right = quiz.filter((q, i) => isRight(q, answers[i])).length;
+    const pct = Math.round((right / quiz.length) * 100);
+    $("scorePct").textContent = `${pct}%`;
+    $("scoreLine").textContent = `${right} of ${quiz.length} correct. ${pct >= 70 ? "That's above the ~70% (700/1000) the real exam needs." : "The real exam needs about 70% (700/1000). Go through the mistakes below."}`;
+    const rows = [];
+    const grp = (label, f) => { const s = quiz.map((q, i) => [q, i]).filter(([q]) => f(q)); if (s.length) rows.push([label, s.filter(([q, i]) => isRight(q, answers[i])).length, s.length]); };
+    for (const d of META.difficulties) grp(cap(d.replace("-", "–")), q => q.difficulty === d);
+    for (const c of Object.keys(META.chapters)) grp(c === "A" ? "Appendix" : `Chapter ${c}`, q => q.chapter === c);
+    $("breakdown").innerHTML = `<tr><th>Group</th><th>Correct</th><th>Score</th></tr>` +
+      rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]} / ${r[2]}</td><td>${Math.round(r[1] / r[2] * 100)}%</td></tr>`).join("");
+    const wrong = quiz.map((q, i) => [q, i]).filter(([q, i]) => !isRight(q, answers[i]));
+    $("review").innerHTML = wrong.length ? wrong.map(([q, i]) => {
+      const yours = answers[i].length ? answers[i].map(x => `${L[x]}. ${esc(q.options[x])}`).join(" · ") : "No answer";
+      const corr = q.answer.map(x => `${L[x]}. ${esc(q.options[x])}`).join(" · ");
+      return `<div class="rev"><div class="rq">${esc(q.question)}</div><div class="ra"><span class="bad">Yours:</span> ${yours}</div><div class="ra"><span class="ok">Correct:</span> ${corr}</div><div class="re">${esc(q.explanation)}</div></div>`;
+    }).join("") : `<p class="muted">Nothing to review. Every answer was right.</p>`;
+    show("results");
+    setBar(`<button class="ghost" id="newBtn">New quiz</button>` +
+      (wrong.length ? `<button class="primary" id="retryBtn">Retry ${wrong.length} wrong</button>` : `<span class="grow"></span>`));
+    $("newBtn").onclick = () => show("setup");
+    if ($("retryBtn")) $("retryBtn").onclick = () => start(shuffle(wrong.map(([q]) => q)));
+  }
+  function setBar(html) { $("barIn").innerHTML = html; }
+  function show(id) {
+    for (const s of ["setup", "quiz", "results"]) $(s).classList.toggle("hidden", s !== id);
+    $("homeBtn").classList.toggle("hidden", id === "setup");
+    if (id === "setup") { clearInterval(timerId); renderSetup(); }
+    window.scrollTo(0, 0);
+  }
+  $("homeBtn").onclick = () => show("setup");
+
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("button") && e.key === "Enter") e.preventDefault();
+    const inQuiz = !$("quiz").classList.contains("hidden");
+    if (inQuiz && e.key >= "1" && e.key <= "5") { const i = +e.key - 1; if (i < quiz[pos].options.length) pick(i); }
+    else if (inQuiz && (e.key === "Enter" || e.key === "ArrowRight")) { e.preventDefault(); go(-1); }
+    else if (inQuiz && e.key === "ArrowLeft") { e.preventDefault(); go(1); }
+    else if (e.key === "Enter") { const b = $("startBtn") || $("retryBtn"); if (b && !b.disabled) b.click(); }
+  });
+  renderSetup();
+})();
+</script>
+</body>
+</html>

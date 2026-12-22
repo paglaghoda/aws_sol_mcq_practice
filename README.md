@@ -13,6 +13,10 @@
   - Retry the ones you got wrong. Your progress is saved in your browser.
 - **Read on GitHub:** each chapter file below lists its questions with the answer hidden under **Show answer**.
 
+## Cloud Practitioner (CSE3015)
+
+A separate practice site with **200 CLF-C02-style questions** (50 easy, 50 medium, 50 medium–hard, 50 hard) is in [`clf/`](clf/). With GitHub Pages on, it has its own address: `https://paglaghoda.github.io/aws_sol_mcq_practice/clf/`. The Solutions Architect site stays at `https://paglaghoda.github.io/aws_sol_mcq_practice/`.
+
 ## What's inside
 
 | # | Chapter | Sessions | Questions |
