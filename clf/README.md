@@ -22,6 +22,6 @@
 
 - **Question types, as on the real exam:** "Which AWS service…" recall, short scenarios, tricky look-alikes (for example CloudTrail vs CloudWatch, EFS vs FSx) and simple cost calculations. Some questions say "(Select TWO.)".
 - **Tap an option to check it.** Swipe left for the next question and right to go back.
-- **Exam mode** gives about 83 seconds per question (90 minutes for 65 questions) and shows results at the end. The target is about 70% (700/1000).
+- **Exam mode** matches the CSE3015 exam: 50 questions in 30 minutes (36 seconds each), with results at the end. Choosing Exam mode sets the count to 50 automatically.
 - **Support plans:** questions use the plan names CLF-C02 tests (Basic, Developer, Business, Enterprise On-Ramp, Enterprise). The explanations note that AWS is moving to Business Support+ from January 2027.
 - **Regenerating:** `python3 clf/src/build.py clf` rebuilds `questions.js`, `questions.json` and the chapter files.

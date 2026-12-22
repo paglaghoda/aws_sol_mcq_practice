@@ -251,10 +251,10 @@
     const t = $("fType"); t.innerHTML = "";
     for (const v of ["scenario", "direct", "calculation", "tricky"]) chip(t, cap(v), state.types.has(v), () => toggle(state.types, v));
     const n = $("fCount"); n.innerHTML = "";
-    for (const v of [10, 20, 30, 65, 0]) chip(n, v === 0 ? "All" : v === 65 ? "65 · exam" : String(v), state.count === v, () => state.count = v);
+    for (const v of [10, 20, 30, 50, 0]) chip(n, v === 0 ? "All" : v === 50 ? "50 · exam" : String(v), state.count === v, () => state.count = v);
     const m = $("fMode"); m.innerHTML = "";
     chip(m, "Practice · instant feedback", state.mode === "practice", () => state.mode = "practice");
-    chip(m, "Exam · timed, results at end", state.mode === "exam", () => state.mode = "exam");
+    chip(m, "Exam · 50 questions in 30 min", state.mode === "exam", () => { state.mode = "exam"; state.count = 50; });
     const f = $("fFocus"); f.innerHTML = "";
     chip(f, "All", state.focus === "all", () => state.focus = "all");
     chip(f, "Got wrong last time", state.focus === "wrong", () => state.focus = "wrong");
@@ -276,7 +276,7 @@
     quiz = list; pos = 0; answers = quiz.map(() => []); checked = quiz.map(() => false);
     show("quiz");
     clearInterval(timerId); $("timer").textContent = "";
-    if (!practice()) { endsAt = Date.now() + quiz.length * 83000; timerId = setInterval(tick, 1000); tick(); }
+    if (!practice()) { endsAt = Date.now() + quiz.length * 36000; timerId = setInterval(tick, 1000); tick(); }
     resetCard(false); renderQ();
   }
   function tick() {
