@@ -65,6 +65,16 @@
            font-size:15px; font-weight:600; cursor:pointer; }
   .muted { color:var(--muted); font-size:13.5px; }
 
+  /* subject tabs */
+  .subjects { display:flex; gap:4px; padding:4px; background:var(--soft); border:1px solid var(--line); border-radius:14px; margin:0 0 14px; }
+  .subjects a { flex:1; text-align:center; text-decoration:none; color:var(--muted); border-radius:10px; padding:10px 8px; line-height:1.25; }
+  .subjects a b { display:block; font-size:15px; color:inherit; }
+  .subjects a span { display:block; font-size:12px; margin-top:2px; }
+  .subjects a.on { background:var(--card); color:var(--ink); box-shadow:inset 0 -3px 0 var(--acc), 0 1px 3px rgba(16,24,40,.12); }
+  .subjects a.on span { color:var(--muted); }
+  .subjects a:not(.on):hover { color:var(--ink); }
+  @media (max-width:420px){ .subjects a b { font-size:14px; } }
+
   /* quiz */
   .topline { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); margin-bottom:8px; }
   .progress { height:5px; background:var(--soft); border-radius:5px; overflow:hidden; margin-bottom:14px; }
@@ -154,6 +164,7 @@
 
   <!-- SETUP -->
   <section id="setup">
+    <nav class="subjects" aria-label="Choose subject"><a href="index.html" class="on" aria-current="page"><b>Solutions Architect</b><span>CSE3016 · 500 questions</span></a><a href="clf/index.html" class="" ><b>Cloud Practitioner</b><span>CSE3015 · 200 questions</span></a></nav>
     <div class="card">
       <div class="lbl">Chapters</div><div class="row" id="fChapters"></div>
       <div class="lbl">Difficulty</div><div class="row" id="fDiff"></div>
@@ -163,7 +174,6 @@
       <div class="lbl">Focus</div><div class="row" id="fFocus" style="margin-bottom:6px"></div>
     </div>
     <p class="muted" id="statsLine"></p>
-    <p class="muted">Also practising for CSE3015? <a href="clf/" style="color:var(--acc)">Cloud Practitioner practice (200 questions) →</a></p>
     <p class="muted">On a phone: tap to answer, swipe left for the next question and right to go back. On a keyboard: <kbd>1</kbd>–<kbd>5</kbd> to answer, <kbd>→</kbd> or <kbd>Enter</kbd> for next, <kbd>←</kbd> for back.</p>
   </section>
 
